@@ -33,6 +33,7 @@ interface TranslationSchema {
     categories: Record<'all' | DevlogCategory, string>;
     readMore: string;
     backToList: string;
+    noEntriesInCategory: string;
     emptyTitle: string;
     emptyDescription: string;
     emptySecondary: string;
@@ -128,6 +129,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       },
       readMore: 'Read entry',
       backToList: 'Back to Devlog',
+      noEntriesInCategory: 'No entries in this category yet.',
       emptyTitle: 'No devlog entries published yet',
       emptyDescription:
         'Caustic DE is in early active development. Progress updates, compositor experiments, and interface milestones will appear here as they are documented.',
@@ -238,6 +240,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       },
       readMore: 'Читать запись',
       backToList: 'Назад в девлог',
+      noEntriesInCategory: 'В этой категории пока нет публикаций.',
       emptyTitle: 'Публикаций пока нет',
       emptyDescription:
         'Caustic DE находится на ранней стадии разработки. Записи об обновлениях, архитектуре композитора и изменениях интерфейса будут появляться здесь по мере готовности.',

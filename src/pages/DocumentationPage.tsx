@@ -13,7 +13,9 @@ import {
   Terminal,
   Wrench,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { ContentRenderer } from '../components/ContentRenderer';
+import { CrystalDivider } from '../components/CrystalDivider';
 import { documentationSections } from '../data/documentation';
 import {
   GITHUB_ISSUES_URL,
@@ -75,19 +77,31 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      {/* Header */}
-      <header className="border-b border-[#282333] pb-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-[#F4F0FA] text-balance sm:text-4xl">
+      {/* Centered Header */}
+      <header className="mx-auto max-w-3xl pb-4 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="bg-gradient-to-b from-[#F4F0FA] to-[#C8C0D8] bg-clip-text text-4xl font-semibold tracking-tight text-transparent text-balance sm:text-5xl"
+        >
           {t.documentation.title}
-        </h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#A19AAD]">
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#A19AAD]"
+        >
           {t.documentation.subtitle}
-        </p>
+        </motion.p>
+
+        <CrystalDivider className="mt-8" />
       </header>
 
       {/* Mobile Category Selector */}
       <div className="mt-6 lg:hidden">
-        <p className="mb-2.5 text-xs font-mono text-[#706A7B]">
+        <p className="mb-2.5 text-center text-xs font-mono text-[#706A7B]">
           {t.documentation.sidebarLabel}
         </p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -119,7 +133,7 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
       </div>
 
       {/* 3-Column Documentation Layout */}
-      <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-start">
+      <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start">
         {/* Left Sidebar Navigation */}
         <aside
           aria-label={t.documentation.sidebarLabel}
@@ -138,13 +152,24 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
                   href={href}
                   onClick={(e) => handleLink(e, href)}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex min-h-[40px] items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
+                  className={`relative flex min-h-[40px] items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
                     active
-                      ? 'border border-[#282333] bg-[#171321] font-medium text-[#F4F0FA]'
-                      : 'border border-transparent text-[#A19AAD] hover:bg-[#100E17] hover:text-[#F4F0FA]'
+                      ? 'font-medium text-[#F4F0FA]'
+                      : 'text-[#A19AAD] hover:bg-[#100E17] hover:text-[#F4F0FA]'
                   }`}
                 >
-                  <span className="flex min-w-0 items-center gap-2.5">
+                  {active && (
+                    <motion.span
+                      layoutId="doc-sidebar-active"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 460,
+                        damping: 36,
+                      }}
+                      className="absolute inset-0 rounded-lg border border-[#372D4B] bg-[#171321]"
+                    />
+                  )}
+                  <span className="relative z-10 flex min-w-0 items-center gap-2.5">
                     <span
                       className={active ? 'text-[#B69AFF]' : 'text-[#706A7B]'}
                     >
@@ -153,7 +178,7 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
                     <span className="truncate">{item.title[locale]}</span>
                   </span>
                   {item.status === 'coming-soon' && (
-                    <span className="shrink-0 font-mono text-[11px] text-[#706A7B]">
+                    <span className="relative z-10 shrink-0 font-mono text-[11px] text-[#706A7B]">
                       {t.documentation.soonLabel}
                     </span>
                   )}
@@ -164,8 +189,18 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
         </aside>
 
         {/* Main Reading Column */}
-        <article className="min-w-0 flex-1">
-          <div className="max-w-[68ch]">
+        <motion.article
+          key={activeDoc.id}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="min-w-0 flex-1"
+        >
+          <div className="relative mx-auto max-w-[68ch] overflow-hidden rounded-2xl border border-[#282333]/90 bg-[#100E17]/75 p-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85)] backdrop-blur-sm sm:p-10">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#9B78F5]/45 to-transparent"
+            />
             {/* Breadcrumb */}
             <div className="flex items-center gap-1.5 text-xs font-mono text-[#706A7B]">
               <span>{t.documentation.title}</span>
@@ -186,7 +221,7 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
               {activeDoc.status === 'available' ? (
                 <ContentRenderer blocks={activeDoc.blocks} locale={locale} />
               ) : (
-                <div className="rounded-xl border border-[#282333] bg-[#100E17] p-6 sm:p-8">
+                <div className="rounded-xl border border-[#282333] bg-[#0B0A10] p-6 sm:p-8">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#282333] bg-[#171321] text-[#B69AFF]">
                     <Clock className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -240,7 +275,7 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
                       buildPath(locale, 'documentation', prevDoc.id)
                     )
                   }
-                  className="group flex flex-col rounded-xl border border-[#282333] bg-[#100E17] p-4 transition-colors hover:border-[#9B78F5]/50"
+                  className="group flex flex-col rounded-xl border border-[#282333] bg-[#0B0A10] p-4 transition-colors hover:border-[#9B78F5]/50"
                 >
                   <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#706A7B]">
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -263,7 +298,7 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
                       buildPath(locale, 'documentation', nextDoc.id)
                     )
                   }
-                  className="group flex flex-col items-end rounded-xl border border-[#282333] bg-[#100E17] p-4 text-right transition-colors hover:border-[#9B78F5]/50"
+                  className="group flex flex-col items-end rounded-xl border border-[#282333] bg-[#0B0A10] p-4 text-right transition-colors hover:border-[#9B78F5]/50"
                 >
                   <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#706A7B]">
                     <span>{t.documentation.next}</span>
@@ -276,7 +311,7 @@ export const DocumentationPage: React.FC<DocumentationPageProps> = ({
               )}
             </nav>
           </div>
-        </article>
+        </motion.article>
 
         {/* Right Table of Contents */}
         {activeDoc.headings.length > 0 && (

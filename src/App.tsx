@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { CrystalPreloader } from './components/CrystalPreloader';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { translations } from './i18n/translations';
@@ -22,6 +23,18 @@ function updateMetaTag(
 export default function App() {
   const { route, navigate, switchLocale } = useRouter();
   const { locale, section, slug } = route;
+  const [showLoader, setShowLoader] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (!showLoader) return;
+    const timer = window.setTimeout(() => {
+      setShowLoader(false);
+    }, 950);
+    return () => window.clearTimeout(timer);
+  }, [showLoader]);
 
   useEffect(() => {
     const seo = translations[locale].seo[section];
@@ -59,6 +72,8 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AnimatePresence>{showLoader && <CrystalPreloader />}</AnimatePresence>
+
       <div className="flex min-h-screen flex-col bg-[#09080D] text-[#F4F0FA]">
         <Navbar
           locale={locale}
@@ -67,14 +82,33 @@ export default function App() {
           onSwitchLocale={switchLocale}
         />
 
-        <main className="flex-1">
+        <main className="relative flex-1 overflow-x-clip">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px]"
+          >
+            <div className="caustic-grid-bg absolute inset-0" />
+            <motion.div
+              animate={{
+                opacity: [0.8, 1, 0.8],
+                scale: [1, 1.04, 1],
+              }}
+              transition={{
+                duration: 9,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="absolute inset-0 bg-[radial-gradient(ellipse_55%_48%_at_50%_-5%,rgba(155,120,245,0.17),rgba(56,189,248,0.06)_42%,transparent_78%)]"
+            />
+          </div>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={`${locale}-${section}-${slug ?? ''}`}
-              initial={{ opacity: 0, y: 4 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               {section === 'devlog' && (
                 <DevlogPage

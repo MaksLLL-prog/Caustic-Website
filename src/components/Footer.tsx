@@ -25,10 +25,10 @@ export const Footer: React.FC<FooterProps> = ({ locale, onNavigate }) => {
   };
 
   return (
-    <footer className="mt-auto border-t border-[#282333] bg-[#09080D]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
-          <div className="sm:col-span-2">
+    <footer className="mt-auto border-t border-[#282333]/90 bg-[#09080D]">
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-2 sm:text-left md:grid-cols-4">
+          <div className="sm:col-span-2 flex flex-col items-center sm:items-start">
             <a
               href={buildPath(locale, 'devlog')}
               onClick={(e) => handleLinkClick(e, buildPath(locale, 'devlog'))}
@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ locale, onNavigate }) => {
             <h2 className="text-xs font-medium text-[#F4F0FA]">
               {t.footer.projectHeading}
             </h2>
-            <ul className="mt-3 space-y-2.5">
+            <ul className="mt-3 space-y-2.5 flex flex-col items-center sm:items-start">
               <li>
                 <a
                   href={GITHUB_URL}
