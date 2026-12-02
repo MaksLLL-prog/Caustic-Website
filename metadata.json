@@ -1,6 +1,5 @@
 {
   "name": "Caustic DE",
   "description": "Caustic DE — modern desktop environment for Arch Linux, written in Rust and built on pure Wayland without XWayland. Fast. Convenient. Beautiful.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "requestFramePermissions": []
 }
