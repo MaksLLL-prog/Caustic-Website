@@ -5,7 +5,7 @@ interface CausticLogoProps {
 }
 
 export const CAUSTIC_LOGO_SRC =
-  '/assets/aistudio/Caustic_Crystal_Gradient_Logo-no-bg-preview__carve.photos__dd88b8e6.png';
+  '/assets/brand/caustic-logo.png';
 
 export const CausticLogo: React.FC<CausticLogoProps> = ({
   className = 'h-7 w-auto',
