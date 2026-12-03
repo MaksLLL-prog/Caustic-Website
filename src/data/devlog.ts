@@ -2,6 +2,111 @@ import type { DevlogPost } from '../types/site';
 
 export const devlogPosts: DevlogPost[] = [
   {
+    slug: 'edge-resize-popups-titlebar-text-and-fade-animations',
+    date: '2026-12-03',
+    category: 'release',
+    title: {
+      en: 'Edge & Corner Resizing, XDG Popups, Titlebar Text & 0.24s Fade-In',
+      ru: 'Ресайз за любой край, всплывающие окна, текст в заголовках и анимация открытия',
+    },
+    summary: {
+      en: 'Windows now resize from any edge/corner, GTK/Chromium client move & resize work, XDG popups render and take clicks, discrete mouse wheel scrolling is forwarded, server titlebars render centered text via fc-match, and windows fade in over 0.24s.',
+      ru: 'Окна тянутся за любой край и угол, работают запросы перемещения от GTK/Chromium, появились всплывающие меню, прокрутка колесом, центрированные названия окон через fc-match, принудительное закрытие через 3 с и плавное проявление за 0,24 с.',
+    },
+    content: [
+      {
+        type: 'heading',
+        id: 'window-interaction-and-resizing',
+        text: {
+          en: 'Window Resizing, Client Drag & Mouse Input',
+          ru: 'Работа окон, захват границ и ввод мыши',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Resize Any Edge & Corner** — Windows can now be dragged from any edge or corner just like a standard DE (grab zone: `8 px` outside and `3 px` inside the border). Previously only the bottom-right corner worked via `Alt + Right Click`.',
+            ru: '**Растягивание окон** — окна теперь тянутся за любой край и угол, как в обычных DE (зона захвата — `8 px` снаружи и `3 px` внутри границы). Раньше работал только нижний правый угол через `Alt` и ПКМ.',
+          },
+          {
+            en: '**Client-Requested Move & Resize** — Applications with their own headers (Chromium, GTK windows) ask the compositor to start interactive move or resize. Those requests are no longer ignored, so windows drag naturally without holding a modifier.',
+            ru: '**Захват окна** — Chromium и GTK-окна с собственным заголовком запрашивают у композитора перемещение и ресайз. Раньше эти запросы игнорировались, а теперь работают без модификатора.',
+          },
+          {
+            en: '**Discrete Mouse Wheel Scrolling** — Mouse wheels emit discrete step events rather than continuous values, which caused scroll input to be dropped. Discrete scroll events are now forwarded to applications.',
+            ru: '**Прокрутка и мышь** — колесо мыши отдаёт дискретные шаги, из-за чего прокрутка раньше отбрасывалась. Теперь она передаётся в приложения.',
+          },
+          {
+            en: '**Stuck `Super` Modifier Safeguard** — To prevent `Enter` inside a browser from accidentally firing `Super + Enter` (terminal), shortcuts now check that `Super` is physically pressed and clear the modifier flag whenever window focus changes (hypothesis under verification).',
+            ru: '**Терминал при вводе в браузере** — горячие клавиши теперь срабатывают только при реально зажатой клавише `Super`, а при потере фокуса окна флаг модификатора сбрасывается, чтобы `Enter` не превращался в `Super + Enter` (гипотеза на проверке).',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        id: 'popups-closing-and-protocols',
+        text: {
+          en: 'XDG Popups, Force-Close & Protocols',
+          ru: 'Всплывающие окна, закрытие и протоколы',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Popup Windows & Menus** — The main reason apps felt unusable was missing popup support: Chromium menus, dropdowns, and Thunar context menus never showed up. Popups now render, receive clicks, and redraw. *(Known gap: clicking outside a menu does not dismiss it yet because popup grab is not implemented—close via item selection or `Esc`.)*',
+            ru: '**Всплывающие окна (Popups)** — меню Chromium, выпадающие списки и контекстные меню Thunar раньше не появлялись. Теперь они отображаются, получают клики и перерисовываются. *(Не сделано: клик вне меню пока не закрывает его без popup grab — меню закрывается выбором пункта или `Esc`.)*',
+          },
+          {
+            en: '**Polite Close + 3s Force Termination** — Pressing `✕` or `Super + Q` sends a graceful close request. If the window fails to exit within **3 seconds**—or if you click `✕` a second time—the client is forcefully terminated.',
+            ru: '**Принудительное закрытие через 3 секунды** — кнопка `✕` и `Super + Q` отправляют вежливый запрос закрытия. Если окно не закрылось за **3 секунды** или вы нажали `✕` повторно, клиент завершается принудительно.',
+          },
+          {
+            en: '**Primary Selection & XDG Activation** — Added `primary selection` (middle-click paste) and `XDG activation`, eliminating related `foot` warnings. Missing server cursors, `text-input`, and `xdg-toplevel-icon` warnings are harmless, and `foot` exiting with code `1` reflects a normal Hangup signal on close.',
+            ru: '**Primary Selection и XDG Activation** — добавлены средняя кнопка мыши (`primary selection`) и `XDG activation`. Оставшиеся предупреждения `foot` про серверные курсоры, `text-input` и `xdg-toplevel-icon` безвредны, а статус выхода `1` у `foot` — обычный сигнал Hangup при закрытии.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        id: 'titles-animations-and-light-theme',
+        text: {
+          en: 'Titlebar Text, Animations & Light Theme',
+          ru: 'Заголовки с текстом, анимации и светлая тема',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Centered Server Titlebar Text** — Window titles now render centered inside server-side titlebars and truncate with `…` when space is tight. Fonts are resolved via `fc-match` (`Inter` first, then any `sans`; install `inter-font` or `ttf-dejavu` for Cyrillic). CSD apps like Mousepad and Chromium keep their native headers.',
+            ru: '**Заголовки с текстом** — название окна рисуется по центру серверного заголовка и обрезается `…`, если не помещается. Шрифт подбирается через `fc-match` (сначала `Inter`, затем любой `sans`; для кириллицы подойдёт `inter-font` или `ttf-dejavu`). GTK-окна вроде Mousepad и Chromium используют свой заголовок.',
+          },
+          {
+            en: '**0.24s Window Fade-In Animation** — Windows fade in smoothly over `0.24s` on open and when returning to a workspace. Closing and switching workspaces remain instant for now (a closed-window ghost effect can be added later if desired).',
+            ru: '**Анимация проявления (0,24 с)** — окно плавно проявляется за `0,24 с` при открытии и при возврате на рабочий стол. Закрытие и переключение столов пока остаются мгновенными (при необходимости можно добавить эффект «призрака» закрытого окна).',
+          },
+          {
+            en: '**Light Theme Caustic Water** — Fixed the overly bleached near-white light theme background; it now renders blue water with crisp white caustic highlights (light-theme panel and dock remain unchanged).',
+            ru: '**Светлая тема** — исправлен почти полностью выбеленный фон: теперь это голубая вода с белыми бликами каустики (панель и док светлой темы не менялись).',
+          },
+        ],
+      },
+      {
+        type: 'note',
+        title: {
+          en: 'Thunar, D-Bus & App Logs',
+          ru: 'Предупреждения Thunar, Chromium и зависания',
+        },
+        text: {
+          en: 'Thunar `FileManager1` and `thumbnailer` messages are D-Bus session warnings rather than compositor bugs—install `tumbler` and launch the compositor with `dbus-run-session`. Chromium `chrome://newtab` errors are harmless. While popups, resize, and the 3s force-close should resolve most hangs, please share compositor logs if a window still freezes.',
+          ru: 'Сообщения Thunar про `FileManager1` и `thumbnailer` означают отсутствие сервисов D-Bus в сеансе: установите `tumbler` и запускайте композитор через `dbus-run-session`. Ошибка Chromium про `chrome://newtab` безобидна. Если какое-то окно всё же зависнет, пришлите лог композитора для разбора причины.',
+        },
+      },
+    ],
+  },
+  {
     slug: 'active-development-and-continuous-testing',
     date: '2026-12-02',
     category: 'architecture',

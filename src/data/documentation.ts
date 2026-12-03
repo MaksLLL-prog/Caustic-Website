@@ -99,8 +99,8 @@ export const documentationSections: DocSection[] = [
             ru: '**Нижний док** — быстрый доступ к приложениям и системным утилитам.',
           },
           {
-            en: '**Server-side Window Decorations** — Rounded top corners, active top accent line, `×` close button (red on hover), cascade spawn (~2/3 screen), and per-corner rounding rules.',
-            ru: '**Серверные заголовки окон** — скруглённые верхние углы, акцентная линия сверху активного окна, кнопка `×` (краснеет при наведении), каскадный запуск (~2/3 экрана) и поугловое скругление.',
+            en: '**Server-side Window Decorations & Popups** — Rounded top corners, active top accent line, centered title text via `fc-match` (`Inter` / `sans` fallback, `…` truncation; native CSD headers for Chromium/GTK), `×` close button with 3s force-close fallback, XDG popup menus, 0.24s window fade-in, and per-corner occlusion rounding.',
+            ru: '**Серверные заголовки и всплывающие окна** — скруглённые верхние углы, акцентная линия активного окна, центрированный заголовок через `fc-match` (`Inter` / `sans`, обрезка `…`; свои заголовки для Chromium/GTK), кнопка `×` с принудительным закрытием через 3 с, XDG-меню, проявление окон за 0,24 с и поугловое скругление.',
           },
         ],
       },
@@ -185,7 +185,8 @@ export const documentationSections: DocSection[] = [
         code: `sudo pacman -S --needed \\
   git rust pkgconf clang \\
   wayland libinput mesa libxkbcommon \\
-  pipewire dbus seatd pam`,
+  pipewire dbus seatd pam \\
+  tumbler inter-font ttf-dejavu`,
       },
       {
         type: 'heading',
@@ -202,12 +203,12 @@ sudo usermod -aG seat "$USER"`,
       {
         type: 'note',
         title: {
-          en: 'Re-login required',
-          ru: 'Требуется повторный вход',
+          en: 'Re-login & Optional Runtime Packages',
+          ru: 'Повторный вход и рекомендуемые пакеты',
         },
         text: {
-          en: 'Log out and log back in for the `seat` group membership change to take effect.',
-          ru: 'Выйдите из системы и войдите снова, чтобы изменения членства в группе `seat` вступили в силу.',
+          en: 'Log out and log back in for the `seat` group membership change to take effect. `tumbler` enables file manager thumbnails over D-Bus, and `inter-font` / `ttf-dejavu` provide full Latin + Cyrillic glyph coverage for server-side window titles via `fc-match`.',
+          ru: 'Выйдите из системы и войдите снова, чтобы изменения членства в группе `seat` вступили в силу. Пакет `tumbler` нужен для миниатюр в Thunar через D-Bus, а `inter-font` / `ttf-dejavu` обеспечивают отображение латиницы и кириллицы в заголовках окон через `fc-match`.',
         },
       },
       {
@@ -291,11 +292,11 @@ cargo build --workspace`,
         type: 'code',
         language: 'bash',
         filename: 'nested winit',
-        code: `# Native fullscreen (default)
-cargo run -p caustic-comp -- --backend winit
+        code: `# Recommended: run with D-Bus session (required for Thunar / thumbnailer)
+dbus-run-session cargo run -p caustic-comp -- --backend winit
 
-# Windowed mode
-CAUSTIC_WINDOWED=1 cargo run -p caustic-comp -- --backend winit`,
+# Windowed mode instead of native fullscreen
+CAUSTIC_WINDOWED=1 dbus-run-session cargo run -p caustic-comp -- --backend winit`,
       },
       {
         type: 'heading',
@@ -311,8 +312,8 @@ CAUSTIC_WINDOWED=1 cargo run -p caustic-comp -- --backend winit`,
         ],
         rows: [
           [
-            { en: 'Super + Q', ru: 'Super + Q' },
-            { en: 'Close focused window', ru: 'Закрыть активное окно' },
+            { en: 'Super + Q / × button', ru: 'Super + Q / кнопка ×' },
+            { en: 'Polite close (force-kills after 3s or second × click)', ru: 'Вежливое закрытие (принудительное через 3 с или повторный клик ×)' },
           ],
           [
             { en: 'Super + 1..5', ru: 'Super + 1..5' },
@@ -331,12 +332,12 @@ CAUSTIC_WINDOWED=1 cargo run -p caustic-comp -- --backend winit`,
             { en: 'Cycle open windows', ru: 'Переключение между окнами' },
           ],
           [
-            { en: 'Titlebar drag / Super or Alt + Left Drag', ru: 'Заголовок / Super или Alt + ЛКМ' },
-            { en: 'Move window', ru: 'Переместить окно' },
+            { en: 'Titlebar / CSD header / Super or Alt + Left Drag', ru: 'Заголовок / CSD-шапка / Super или Alt + ЛКМ' },
+            { en: 'Move window (including client-requested move)', ru: 'Переместить окно (включая запросы от GTK/Chromium)' },
           ],
           [
-            { en: 'Super or Alt + Right Drag', ru: 'Super или Alt + ПКМ' },
-            { en: 'Resize window', ru: 'Изменить размер окна' },
+            { en: 'Any edge or corner (8px out / 3px in) / Super or Alt + Right Drag', ru: 'Любой край или угол (8 px снаружи / 3 px внутри) / Super или Alt + ПКМ' },
+            { en: 'Resize window from any edge or corner', ru: 'Растянуть окно за любой край или угол' },
           ],
         ],
       },
@@ -682,8 +683,16 @@ CAUSTIC_WINDOWED=1 cargo run -p caustic-comp -- --backend winit`,
         type: 'list',
         items: [
           {
-            en: '**Missing Titlebar Text** — Server-side titlebars do not yet display window titles because font rasterization (`fontdue` / `cosmic-text`) is not yet implemented in the compositor.',
-            ru: '**Нет текста в заголовках окон** — серверные заголовки пока не отображают название окна, так как в композиторе ещё нет рендеринга шрифтов (`fontdue` / `cosmic-text`).',
+            en: '**Clicking Outside Popup Menus** — XDG popups (Chromium menus, dropdowns, Thunar context menus) render, take clicks, and redraw, but clicking outside a menu does not dismiss it yet because popup grab is not implemented. Select an item or press `Esc` to close.',
+            ru: '**Закрытие всплывающих меню кликом вне области** — XDG-меню (списки Chromium, контекстные меню Thunar) отрисовываются и принимают клики, но клик вне меню пока не закрывает их без popup grab. Для закрытия выберите пункт или нажмите `Esc`.',
+          },
+          {
+            en: '**Thunar `FileManager1` / Thumbnailer Warnings** — These indicate missing D-Bus session services rather than a compositor bug. Install `tumbler` and launch the compositor through `dbus-run-session`. Chromium `chrome://newtab/` errors are harmless.',
+            ru: '**Предупреждения Thunar (`FileManager1` / thumbnailer)** — означают отсутствие сервисов D-Bus в сеансе, а не ошибку композитора. Установите `tumbler` и запускайте композитор через `dbus-run-session`. Ошибки Chromium про `chrome://newtab/` безвредны.',
+          },
+          {
+            en: '**`foot` Terminal Warnings & Exit Code 1** — `primary selection` and `XDG activation` are now supported. Remaining warnings about server cursors, `text-input`, and `xdg-toplevel-icon` are harmless, and `foot` exiting with status `1` is a normal Hangup signal on close.',
+            ru: '**Предупреждения `foot` и код выхода 1** — `primary selection` (средняя кнопка) и `XDG activation` уже реализованы. Предупреждения про серверные курсоры, `text-input` и `xdg-toplevel-icon` безвредны, а статус выхода `1` у `foot` — обычный сигнал Hangup при закрытии.',
           },
           {
             en: '**Control Center Dismissal** — Control Center currently closes only by clicking the right panel status icons a second time (outside-click and `Esc` closing are planned).',
@@ -692,10 +701,6 @@ CAUSTIC_WINDOWED=1 cargo run -p caustic-comp -- --backend winit`,
           {
             en: '**Host Cursor in Nested Mode** — The compositor does not draw its own cursor yet; the host cursor remains visible.',
             ru: '**Курсор хоста** — композитор пока не рисует собственный курсор, отображается курсор хоста.',
-          },
-          {
-            en: '**Application & Window Closing Issues** — Some applications (e.g. Thunar D-Bus `FileManager1`/`ThunarThumbnailer` warnings, Chromium `chrome://newtab/` profile errors) or windows failing to close are currently under investigation.',
-            ru: '**Проблемы в приложениях и с закрытием окон** — в части приложений встречаются ошибки сессии (предупреждения D-Bus в Thunar, ошибки Chromium) и случаи, когда отдельные окна не закрываются.',
           },
         ],
       },
@@ -726,13 +731,13 @@ sudo usermod -aG seat "$USER"`,
       {
         type: 'heading',
         id: 'reporting-bugs',
-        text: { en: 'Reporting Window & Mouse Issues', ru: 'Отчёты об ошибках окон и мыши' },
+        text: { en: 'Reporting App Freezes & Input Issues', ru: 'Отчёты о зависаниях окон и вводе' },
       },
       {
         type: 'paragraph',
         text: {
-          en: 'If mouse input stops responding inside client windows or an application fails to close, include both a screenshot and compositor/app logs when opening a report on GitHub Issues (`MaksLLL-prog/Caustic-DE`).',
-          ru: 'Если мышь не реагирует внутри клиентских окон или окно не закрывается, приложите скриншот и лог композитора/приложения в GitHub Issues (`MaksLLL-prog/Caustic-DE`).',
+          en: 'Polite close (`Super+Q` or `✕`) automatically force-kills an unresponsive client after 3 seconds (or immediately on a second `✕` click). If an application still freezes or mouse clicks stop registering inside client windows, include a screenshot and compositor logs when opening an issue on GitHub (`MaksLLL-prog/Caustic-DE`).',
+          ru: 'Запрос закрытия (`Super+Q` или `✕`) принудительно завершает не отвечающий клиент через 3 секунды или при повторном клике по `✕`. Если окно всё же зависает или перестают работать клики внутри приложений, приложите скриншот и лог композитора в GitHub Issues (`MaksLLL-prog/Caustic-DE`).',
         },
       },
     ],

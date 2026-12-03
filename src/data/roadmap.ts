@@ -8,6 +8,54 @@ import type { RoadmapItem } from '../types/site';
 export const roadmapItems: RoadmapItem[] = [
   // --- COMPLETED ---
   {
+    id: 'edge-resize-client-drag-scroll',
+    status: 'completed',
+    area: {
+      en: 'Window Management',
+      ru: 'Управление окнами',
+    },
+    title: {
+      en: 'Any-Edge/Corner Resize, Client Move & Discrete Scroll',
+      ru: 'Ресайз за любой край, захват клиентских окон и прокрутка',
+    },
+    description: {
+      en: 'Resize from any window edge or corner (8px outer / 3px inner grab zone), client-initiated move/resize for GTK and Chromium windows, discrete mouse wheel scroll forwarding, and Super modifier reset on focus loss.',
+      ru: 'Растягивание окон за любой край и угол (зона 8 px снаружи / 3 px внутри), запросы перемещения и ресайза от GTK/Chromium, передача дискретных шагов колеса мыши и сброс Super при потере фокуса.',
+    },
+  },
+  {
+    id: 'popups-force-close-and-protocols',
+    status: 'completed',
+    area: {
+      en: 'Compositor & Protocols',
+      ru: 'Композитор и протоколы',
+    },
+    title: {
+      en: 'XDG Popups, 3s Force-Close, Primary Selection & Light Caustic',
+      ru: 'Всплывающие окна, закрытие за 3 с, Primary Selection и светлая тема',
+    },
+    description: {
+      en: 'Rendering, click input, and redraw for XDG popups/menus, polite close with 3-second timeout or second-× force kill, primary selection (middle-click), XDG activation, and blue-water caustic light theme.',
+      ru: 'Отрисовка и клики во всплывающих меню, принудительное закрытие через 3 с или повторным нажатием ×, средняя кнопка (primary selection), XDG activation и голубая вода с каустикой в светлой теме.',
+    },
+  },
+  {
+    id: 'titlebar-text-rendering',
+    status: 'completed',
+    area: {
+      en: 'Compositor',
+      ru: 'Композитор',
+    },
+    title: {
+      en: 'Centered Window Titlebar Text (fc-match)',
+      ru: 'Заголовки окон с текстом по центру',
+    },
+    description: {
+      en: 'Draws centered window titles with ellipsis truncation on server-side titlebars using fc-match (Inter first, sans fallback; inter-font/ttf-dejavu for Cyrillic), while keeping native CSD headers on Chromium and GTK windows.',
+      ru: 'Название окна рисуется по центру серверного заголовка с обрезкой «…», шрифт берётся через fc-match (Inter или любой sans), а для GTK-окон и Chromium остаётся их собственный заголовок.',
+    },
+  },
+  {
     id: 'caustic-settings-and-control-center',
     status: 'completed',
     area: {
@@ -83,28 +131,12 @@ export const roadmapItems: RoadmapItem[] = [
       ru: 'Управление окнами',
     },
     title: {
-      en: 'Window Behavior & Closing Fixes',
-      ru: 'Исправление работы и закрытия окон',
+      en: 'Popup Grab, Freeze Diagnostics & Remaining App Edge Cases',
+      ru: 'Popup grab, диагностика зависаний и стабильность приложений',
     },
     description: {
-      en: 'Fixing windows that fail to close and resolving real-app session/D-Bus issues (e.g. Thunar, Chromium) so applications run reliably.',
-      ru: 'Устранение ситуаций, когда окна не закрываются, и исправление проблем работы приложений (Thunar, Chromium и D-Bus в сессии).',
-    },
-  },
-  {
-    id: 'titlebar-text-rendering',
-    status: 'in-progress',
-    area: {
-      en: 'Compositor',
-      ru: 'Композитор',
-    },
-    title: {
-      en: 'Window Titlebar Text Rendering',
-      ru: 'Заголовки окон с текстом',
-    },
-    description: {
-      en: 'Rasterizing window title text into GPU textures via fontdue or cosmic-text for server-side window decorations.',
-      ru: 'Растеризация текста через fontdue или cosmic-text в текстуры для отображения названий окон в серверных заголовках.',
+      en: 'Implementing popup grab to close menus on outside clicks, verifying the Super focus-loss fix, and investigating any remaining client window freezes via compositor logs.',
+      ru: 'Добавление popup grab для закрытия меню кликом вне области, проверка фикса залипания Super и поиск причин возможных зависаний приложений по логам композитора.',
     },
   },
   {
@@ -115,12 +147,12 @@ export const roadmapItems: RoadmapItem[] = [
       ru: 'Отрисовка',
     },
     title: {
-      en: 'Smooth Window & Workspace Animations',
-      ru: 'Плавные анимации окон и столов',
+      en: 'Window Close Ghost & Workspace Switch Animations',
+      ru: 'Анимации закрытия окон и перехода между столами',
     },
     description: {
-      en: 'Adding smooth transitions for window opening, window closing, and workspace switching instead of instant cuts.',
-      ru: 'Плавное открытие и закрытие окон, а также переходы при переключении рабочих столов вместо мгновенной смены.',
+      en: '0.24s window fade-in on open and workspace return is live; next up are optional ghost-surface fade-out on window close and animated workspace transitions.',
+      ru: 'Плавное проявление за 0,24 с при открытии и возврате на стол уже работает; далее — анимация закрытия («призрак» окна) и плавное переключение рабочих столов.',
     },
   },
 
