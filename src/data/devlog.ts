@@ -2,6 +2,213 @@ import type { DevlogPost } from '../types/site';
 
 export const devlogPosts: DevlogPost[] = [
   {
+    slug: 'design-polish-and-roadmap-to-v1-0-0',
+    date: '2026-12-03',
+    category: 'architecture',
+    title: {
+      en: 'Future Plans: SDF Window Rounding, Shell UX & Path to v1.0.0',
+      ru: 'Будущие наработки: SDF-скругление, системный оверлей и путь к v1.0.0',
+    },
+    summary: {
+      en: 'A look at upcoming design refinements (SDF wl_surface clipping, accent luminance contrast, Dock/Control Center polish), near-term shell features, and the three major stages leading up to Caustic v1.0.0.',
+      ru: 'План ближайшей полировки дизайна (SDF-шейдер для углов wl_surface, автоконтраст акцентов, чистый Dock), новых функций оболочки и трёх ключевых этапов развития до Caustic v1.0.0.',
+    },
+    content: [
+      {
+        type: 'heading',
+        id: 'design-and-shader-refinements',
+        text: {
+          en: 'Upcoming Design & Shader Refinements',
+          ru: 'Ближайшие доработки дизайна и шейдеров',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**SDF Shader Window Corners (`wl_surface`)** — Replacing the `1 px` corner patch with a Rounded Rectangle Signed Distance Field inside the `wl_surface` fragment shader (`u_size`, `u_radius`, `discard` / `smoothstep`), eliminating gray triangles inside Mousepad and sharp bottom corners protruding in Chromium.',
+            ru: '**SDF-обрезка углов клиентских окон** — переход от угловых заплаток к расчёту SDF прямо во фрагментном шейдере отрисовки `wl_surface` (`u_size`, `u_radius`, `discard` / `smoothstep`). Это уберёт серые треугольники у Mousepad и выпирающие острые углы у Chromium.',
+          },
+          {
+            en: '**Accent Luminance Auto-Contrast** — Adding a relative luminance check in `caustic-ui` so bright accents (`#38BDF8`, yellow, lime) switch button/tile text and icons to `#0B1120`, keeping white strictly on dark accents.',
+            ru: '**Автоконтраст текста на акцентах** — расчёт относительной яркости акцентного цвета в `caustic-ui`, чтобы на светлых оттенках (`#38BDF8`, жёлтый, салатовый) текст и иконки переключались на тёмный `#0B1120`.',
+          },
+          {
+            en: '**Titlebar, Dock, Top Bar & Control Center Geometry** — Strict vertical centering (`y = (titlebar_height - text_height) / 2`) with a circular `×` hover highlight; dynamic Control Center height (`+16 px` bottom padding); removing gray `#3A414E` square boxes around Dock icons except on hover/active; matching Top Bar `US` badge borders to the battery pill; and right-aligned fixed `40 px` slider values in `caustic-settings`.',
+            ru: '**Геометрия интерфейса** — точное вертикальное центрирование заголовка и `×` с круглой подсветкой, динамическая высота Control Center (`+16 px` снизу), лёгкий Dock без серых квадратных коробок под иконками Papirus (подсветка только при наведении и у активных), единая обводка бейджа `US` и батареи, а также ровные правые колонки `40 px` у слайдеров настроек.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        id: 'near-term-shell-ux',
+        text: {
+          en: 'Near-Term Window & Shell UX',
+          ru: 'Ближайшие улучшения окон и оболочки',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Minimize (`−`) & Half-Screen Snapping** — `xdg_toplevel::set_minimized` via a compact `−` button next to `×` (plus `Super+H` / `Super+M`) minimizing to Dock, and drag-to-edge or `Super+Shift+←/→` half-screen snapping.',
+            ru: '**Сворачивание и прилипание окон** — кнопка `−` рядом с `×` и шорткаты `Super+H`/`Super+M` для `set_minimized` в Dock, а также прилипание к левой/правой половине экрана перетаскиванием или по `Super+Shift+←/→`.',
+          },
+          {
+            en: '**Unified System Overlay** — Replacing `wofi` with a single `Super` / `Super+Space` `caustic-ui` overlay (non-stealing / backdrop-close) searching `.desktop` apps, open windows across all workspaces, system actions, math expressions, and direct `>` / `$` commands.',
+            ru: '**Единый системный оверлей** — замена сторонних лаунчеров единым оверлеем `caustic-ui` (`Super` / `Super+Space`) с поиском по `.desktop`, открытым окнам, системным действиям, калькулятором и запуском команд через `>` / `$`.',
+          },
+          {
+            en: '**Notifications, OSD & Live Geometry** — Built-in `org.freedesktop.Notifications` popup cards, bottom-center volume/brightness/layout OSDs (plus clickable Top Bar `US` switch), window-aware Dock auto-hide, and dynamic `bar_height`/`dock_height` updates without restarting `caustic-shell`.',
+            ru: '**Уведомления, OSD и живой конфиг** — встроенный демон `org.freedesktop.Notifications`, компактные OSD снизу по центру, умное автоскрытие Dock при перекрытии окном и применение `bar_height`/`dock_height` без перезапуска `caustic-shell`.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        id: 'major-milestones',
+        text: {
+          en: 'Three Major Milestones: v0.6.0 to v1.0.0',
+          ru: 'Три крупных этапа: от v0.6.0 до v1.0.0',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Stage 1 — `v0.6.0` ("Zero Third-Party Dependencies")** — Native `ext-session-lock-v1` PAM lock screen over dimmed caustics, `xdg-desktop-portal-caustic` (PipeWire + DMA-BUF screen share, file pickers, Flatpak shortcuts), built-in clipboard history, and native region screenshot/record tool.',
+            ru: '**Этап 1 — `v0.6.0` («Без сторонних зависимостей»)** — встроенный lockscreen `ext-session-lock-v1` с PAM поверх приглушённой каустики, `xdg-desktop-portal-caustic` (демонстрация экрана, диалоги файлов, Flatpak), менеджер буфера обмена и инструмент выделения области экрана.',
+          },
+          {
+            en: '**Stage 2 — `v0.7.0` (Hardware Maturity & Multi-Monitor)** — Per-monitor workspaces and mixed fractional DPI, MPRIS playback controls, Dock badges/progress bars (`LauncherEntry`), automatic Do Not Disturb, and `power-profiles-daemon` support.',
+            ru: '**Этап 2 — `v0.7.0` (Аппаратная зрелость и мультимониторность)** — независимые столы и разный DPI на мониторах, интеграция MPRIS, счётчики и прогресс-бары в Dock, автоматический режим «Не беспокоить» и профили питания.',
+          },
+          {
+            en: '**Stage 3 — `v1.0.0` (Signature Features)** — Reactive OpenGL caustics (responding to pointer, audio rhythm, time of day, battery, and workspaces), role-based context workspaces ("Code", "Media"), and a scriptable UNIX socket IPC API (`causticctl`) with custom Top Bar widgets.',
+            ru: '**Этап 3 — `v1.0.0` (Уникальная идентичность Caustic)** — реактивная каустика (отклик на курсор, звук PipeWire, время суток и заряд), контекстные пространства под задачи и скриптуемый IPC API через `causticctl` и виджеты панели.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'caustic-v0-3-0-dock-app-registry-gl-dither-and-control-center',
+    date: '2026-12-03',
+    category: 'release',
+    title: {
+      en: 'Caustic v0.3.0: Dynamic Dock Registry, Maximize Bounds, Control Center & GL_DITHER Fix',
+      ru: 'Caustic v0.3.0: реестр приложений в доке, развёрнутые окна, Control Center и отключение GL_DITHER',
+    },
+    summary: {
+      en: 'Version 0.3.0 adds maximize & fullscreen work-area bounds, stuck Super release, double-× force close, dynamic Papirus dock with a /proc app registry, active app titles on the top panel, Wi-Fi/Bluetooth/Display/Sound + outside-click close in Control Center, and disables OpenGL GL_DITHER.',
+      ru: 'Версия 0.3.0: разворачивание и полный экран в рабочей области, сброс залипшего Super, повторный клик × для принудительного закрытия, динамический док с реестром процессов /proc, имя активного окна на панели, Wi-Fi/Bluetooth/Display/Sound и закрытие по клику вне Control Center, а также отключение GL_DITHER.',
+    },
+    content: [
+      {
+        type: 'heading',
+        id: 'dock-app-registry-and-panel',
+        text: {
+          en: 'Dynamic Dock, /proc App Registry & Top Panel',
+          ru: 'Динамический док, реестр приложений (/proc) и верхняя панель',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Compositor App Registry (`/proc`)** — For every window with an `app_id`, the compositor records the client `pid` and command line from `/proc`. Entries stay alive as long as the process is running—even when all windows are closed—and are removed automatically once the process exits.',
+            ru: '**Реестр приложений в композиторе** — для каждого окна с `app_id` сохраняются `pid` клиента и командная строка из `/proc`. Запись остаётся активной, пока жив процесс (даже если окон нет), и удаляется при самостоятельном завершении процесса.',
+          },
+          {
+            en: '**Running Unpinned Apps in Dock** — Running applications without a pinned dock slot are automatically discovered by `app_id` and shown with Papirus icons. Live processes without open windows keep their dock icon and running indicator, while unpinned apps disappear once their process exits.',
+            ru: '**Док с запущенными приложениями** — к закреплённым значкам добавились запущенные программы без ярлыка в доке (определяются по `app_id` и отображаются с иконкой Papirus). При живом процессе без окон значок с индикатором остаётся, а незакреплённые приложения пропадают после завершения процесса.',
+          },
+          {
+            en: '**Smart Dock Click Actions** — Clicking a dock icon focuses open windows (switching workspaces if needed), launches unstarted apps, or re-runs the command when a live process has no windows (single-instance apps like browsers, Telegram, Steam, and Thunar open a new window in the running process).',
+            ru: '**Клик по значку в доке** — запущенное приложение с окнами выходит на передний план (при необходимости с переключением стола); незапущенное стартует. Если процесс жив без окон, команда перезапускается — программы с единым экземпляром (браузер, Telegram, Steam, Thunar) открывают новое окно в текущем процессе.',
+          },
+          {
+            en: '**Top Panel Active App & Title** — The left side of the top panel now displays the active application name in **bold** alongside its window title.',
+            ru: '**Верхняя панель** — слева теперь выводится имя активного приложения жирным шрифтом и заголовок окна рядом.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        id: 'control-center-v030',
+        text: {
+          en: 'Control Center: Wi-Fi, Bluetooth, Display, Sound & Outside-Click Close',
+          ru: 'Control Center: Wi-Fi, Bluetooth, Display, Sound и закрытие кликом вне панели',
+        },
+      },
+      {
+        type: 'paragraph',
+        text: {
+          en: 'Control Center now surfaces **Wi-Fi**, **Bluetooth**, **Display**, and **Sound** controls. It continues to open without stealing keyboard focus from your active application, and now sits above an invisible full-screen backdrop so clicking anywhere outside closes it cleanly.',
+          ru: 'В Control Center добавлены разделы **Wi-Fi**, **Bluetooth**, **Display** и **Sound**. При открытии он по-прежнему не забирает фокус у активного окна, а клик вне панели теперь закрывает его благодаря невидимой подложке на весь экран.',
+        },
+      },
+      {
+        type: 'heading',
+        id: 'window-bounds-closing-and-input',
+        text: {
+          en: 'Maximize Bounds, Polite Close & Input Fixes',
+          ru: 'Разворачивание окон, закрытие и исправление ввода',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Maximize, Fullscreen & Panel Clamp** — Fixed Chromium sliding above the top panel. Added maximize and fullscreen handlers so windows fit cleanly within the work area below the panel and restore their prior geometry on unmaximize. Dragging and resizing also prevent windows from moving above the panel.',
+            ru: '**Chromium под панелью и разворачивание** — добавлены запросы «развернуть» и «полный экран»: окно встаёт ровно в рабочую область под панелью и возвращает прежний размер при выходе. При перетаскивании и ресайзе окна больше не уезжают выше панели.',
+          },
+          {
+            en: '**Polite Close Only (Double-× Force Kill)** — Removed the automatic 3-second kill timer. `✕` and `Super + Q` only send a polite close request; clicking `✕` a second time forcefully terminates an unresponsive client.',
+            ru: '**Закрытие без таймера 3 секунд** — автоматическое завершение через 3 секунды убрано: `✕` и `Super + Q` вежливо просят клиента закрыться, а повторный клик по `✕` принудительно завершает зависшее приложение.',
+          },
+          {
+            en: '**Stuck `Super` Release (`help;9;13~` Fix)** — Terminal escape garbage wasn’t a `foot` bug: when a `Super` release event went to the host session, the compositor treated `Super` as held and sent subsequent keys with `Super`. Before pressing a key when `Super` is stuck in this state, the compositor now forcefully releases it—fixing both terminal input garbage and accidental terminal launches from browsers.',
+            ru: '**Мусор в терминале (`help;9;13~;9;13~`)** — проблема оказалась не в `foot`, а в том, что отпускание `Super` уходило хосту, и все клавиши приходили с зажатым `Super`. Теперь перед нажатием клавиши с таким «залипшим» `Super` композитор принудительно отпускает модификатор.',
+          },
+          {
+            en: '**`text.rs` Type Fix** — Fixed a compile-time mismatch where `&Vec<u8>` was passed instead of `&[u8]`.',
+            ru: '**Исправление типа в `text.rs`** — передача `&Vec<u8>` заменена на `&[u8]` для корректной компиляции.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        id: 'rendering-dither-corners-and-settings',
+        text: {
+          en: 'Disabling GL_DITHER, Rounded Inner Corners & Settings Contrast',
+          ru: 'Отключение GL_DITHER, углы окон и контраст в настройках',
+        },
+      },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Disabled `GL_DITHER` Across All Passes** — The checkerboard dot grid on soft window shadows—as well as yellow/green fringes around titlebar glyphs (such as `t`) and the `×` close button—came from OpenGL’s default ordered dithering rather than alpha blending or uncleared buffers. `GL_DITHER` is now disabled across every render pass while preserving the existing shadow shader and blend mode.',
+            ru: '**Шахматная сетка и точки на шрифтах (`GL_DITHER`)** — точечная сетка вокруг теней и жёлто-зелёные пиксели у букв (например, `t`) и крестика вызывались включённым по умолчанию дизерингом OpenGL. `GL_DITHER` отключён во всех проходах отрисовки без изменения шейдера тени и режима смешивания.',
+          },
+          {
+            en: '**Nearest Pixel-Aligned Text Sampling** — Each title string renders into its own pixel-aligned texture (without a glyph atlas) using unsmoothed sampling to keep letters sharp.',
+            ru: '**Выборка текста без сглаживания** — каждая строка заголовка рисуется в собственную текстуру без атласа и теперь использует выборку без сглаживания по пиксельной сетке.',
+          },
+          {
+            en: '**1px Inward Rounded Corner Patch** — Because client buffers remain rectangular underneath, a faint light rim appeared along rounded corners. Corner background patches now overlap `1 px` inward underneath the window border.',
+            ru: '**Углы внутри скруглённого окна** — чтобы скрыть светлую кайму прямоугольного буфера клиента, фоновая заплатка в углах заходит на `1 px` внутрь и закрывается рамкой.',
+          },
+          {
+            en: '**Settings Contrast (`tint` Fix) & `50px` Sliders** — `caustic-settings` previously used `tint(0.5)` / `tint(0.55)` (translucent text color) for card backgrounds, making dark-mode cards light gray and light-mode cards dark gray. Cards now use subtle tint fills with a darkened dark-mode sidebar. *(Note: both `bar_height` and `dock_height` sliders show `50px` simply because both default to `50` in `caustic.toml` across different slider ranges `28–56` and `44–96`.)*',
+            ru: '**Контраст в настройках и ползунки `50px`** — вместо цвета текста `tint(0.5)`/`tint(0.55)` карточки получили лёгкий тинт, сайдбар в тёмной теме затемнён, а светлая тема избавлена от тёмно-серых карточек. *(Оба ползунка показывают `50px`, так как `bar_height` и `dock_height` по умолчанию равны `50` на разных шкалах `28–56` и `44–96`.)*',
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'edge-resize-popups-titlebar-text-and-fade-animations',
     date: '2026-12-03',
     category: 'release',

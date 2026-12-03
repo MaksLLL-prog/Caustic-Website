@@ -8,8 +8,8 @@ export const documentationSections: DocSection[] = [
       ru: 'Начало работы',
     },
     description: {
-      en: 'Overview of Caustic DE, the desktop experience, built-in features, and current Early Alpha status (v0.2.7).',
-      ru: 'Обзор Caustic DE, устройство рабочего стола, встроенные возможности и текущий статус ранней альфа-версии (v0.2.7).',
+      en: 'Overview of Caustic DE, the desktop experience, built-in features, and current Early Alpha status (v0.3.0).',
+      ru: 'Обзор Caustic DE, устройство рабочего стола, встроенные возможности и текущий статус ранней альфа-версии (v0.3.0).',
     },
     status: 'available',
     headings: [
@@ -70,8 +70,8 @@ export const documentationSections: DocSection[] = [
       {
         type: 'note',
         title: {
-          en: 'Early Alpha — Active Development (v0.2.7)',
-          ru: 'Ранняя альфа — активная разработка (v0.2.7)',
+          en: 'Early Alpha — Active Development (v0.3.0)',
+          ru: 'Ранняя альфа — активная разработка (v0.3.0)',
         },
         text: {
           en: 'Caustic-DE is an experimental project and is not yet production-ready. Some functionality is incomplete, and bugs or window issues in real applications are actively being worked on.',
@@ -87,20 +87,20 @@ export const documentationSections: DocSection[] = [
         type: 'list',
         items: [
           {
-            en: '**Top panel** — Clicking the **Caustic** logo opens `caustic-settings`. Workspace dots (active accent pill, occupied, plus one empty) switch workspaces on click or scroll wheel. Clicking the right icon group toggles **Control Center**.',
-            ru: '**Верхняя панель** — клик по логотипу **Caustic** открывает `caustic-settings`. Точки рабочих столов (активная капсула, занятые и один пустой) переключаются кликом и колесом мыши. Клик по правой группе значков открывает **Control Center**.',
+            en: '**Top panel** — Displays the active application name in **bold** alongside its window title on the left; clicking the **Caustic** logo opens `caustic-settings`. Workspace dots switch workspaces on click or scroll wheel, and the right status icons toggle **Control Center**.',
+            ru: '**Верхняя панель** — слева выводится имя активного приложения жирным шрифтом и заголовок окна; клик по логотипу **Caustic** открывает `caustic-settings`. Точки рабочих столов переключаются кликом и колесом мыши, а значки справа открывают **Control Center**.',
           },
           {
-            en: '**Control Center** — Built-in `wpctl` volume & mute controls, dark/light theme toggle, screen lock, Settings & Wallpaper shortcut, Wi-Fi, and battery status.',
-            ru: '**Control Center** — управление громкостью и mute через `wpctl`, переключатель тёмной и светлой темы, блокировка экрана, кнопка «Настройки и обои», индикаторы Wi-Fi и батареи.',
+            en: '**Control Center** — Built-in **Wi-Fi**, **Bluetooth**, **Display**, and **Sound** (`wpctl`) controls, dark/light theme toggle, screen lock, Settings & Wallpaper shortcut, and battery status. Opens without stealing app focus and closes by clicking anywhere outside.',
+            ru: '**Control Center** — разделы **Wi-Fi**, **Bluetooth**, **Display** и **Sound** (`wpctl`), переключатель темы, блокировка экрана, кнопка настроек и батарея. Не забирает фокус у окна и закрывается кликом в любом месте вне панели.',
           },
           {
-            en: '**Bottom dock** — Quick access to applications and system utilities.',
-            ru: '**Нижний док** — быстрый доступ к приложениям и системным утилитам.',
+            en: '**Bottom dock** — Combines pinned apps with running unpinned apps (matched by `app_id` with Papirus icons) backed by a `/proc` process registry. Clicking focuses open windows across workspaces, launches unstarted apps, or re-triggers a new window on live windowless processes.',
+            ru: '**Нижний док** — объединяет закреплённые и запущенные приложения без ярлыка (по `app_id` с иконками Papirus) на базе реестра `/proc`. Клик выводит окна на передний план, запускает программу или открывает новое окно у живого процесса без окон.',
           },
           {
-            en: '**Server-side Window Decorations & Popups** — Rounded top corners, active top accent line, centered title text via `fc-match` (`Inter` / `sans` fallback, `…` truncation; native CSD headers for Chromium/GTK), `×` close button with 3s force-close fallback, XDG popup menus, 0.24s window fade-in, and per-corner occlusion rounding.',
-            ru: '**Серверные заголовки и всплывающие окна** — скруглённые верхние углы, акцентная линия активного окна, центрированный заголовок через `fc-match` (`Inter` / `sans`, обрезка `…`; свои заголовки для Chromium/GTK), кнопка `×` с принудительным закрытием через 3 с, XDG-меню, проявление окон за 0,24 с и поугловое скругление.',
+            en: '**Server-side Window Decorations & Popups** — Rounded top corners (`1 px` inward patch), `GL_DITHER` disabled, centered pixel-aligned title text via `fc-match` (`Inter` / `sans` fallback, `…` truncation; native CSD headers for Chromium/GTK), polite `×` close (second `×` click force-kills), maximize/fullscreen bounded below the panel, XDG popup menus, and 0.24s window fade-in.',
+            ru: '**Серверные заголовки и всплывающие окна** — скругление углов с перекрытием `1 px`, отключённый `GL_DITHER`, центрированный чёткий заголовок через `fc-match` (`Inter` / `sans`, обрезка `…`; свои шапки у Chromium/GTK), вежливое закрытие по `×` (повторный клик убивает зависший процесс), разворачивание строго под панелью, XDG-меню и проявление за 0,24 с.',
           },
         ],
       },
@@ -313,7 +313,7 @@ CAUSTIC_WINDOWED=1 dbus-run-session cargo run -p caustic-comp -- --backend winit
         rows: [
           [
             { en: 'Super + Q / × button', ru: 'Super + Q / кнопка ×' },
-            { en: 'Polite close (force-kills after 3s or second × click)', ru: 'Вежливое закрытие (принудительное через 3 с или повторный клик ×)' },
+            { en: 'Polite close (clicking × a second time force-kills an unresponsive app)', ru: 'Вежливое закрытие (повторный клик по × принудительно завершает зависшее приложение)' },
           ],
           [
             { en: 'Super + 1..5', ru: 'Super + 1..5' },
@@ -571,11 +571,11 @@ CAUSTIC_WINDOWED=1 dbus-run-session cargo run -p caustic-comp -- --backend winit
         rows: [
           [
             { en: 'caustic-comp', ru: 'caustic-comp' },
-            { en: 'Wayland compositor, window/workspace management, server titlebars, and rendering', ru: 'Wayland-композитор, управление окнами и столами, серверные заголовки и отрисовка' },
+            { en: 'Wayland compositor, /proc app registry, window/workspace bounds, server titlebars, and GL rendering (GL_DITHER disabled)', ru: 'Wayland-композитор, реестр приложений (/proc), границы окон, заголовки и отрисовка (без GL_DITHER)' },
           ],
           [
             { en: 'caustic-shell', ru: 'caustic-shell' },
-            { en: 'Panel, workspace dots, bottom dock, Control Center (wpctl, Wi-Fi, battery), and system indicators', ru: 'Верхняя панель, точки столов, док, Control Center (wpctl, Wi-Fi, батарея) и индикаторы' },
+            { en: 'Panel (active app/title & workspace dots), dynamic Papirus dock, and Control Center (Wi-Fi, Bluetooth, Display, Sound)', ru: 'Панель (имя приложения, заголовок, столы), динамический док Papirus и Control Center (Wi-Fi, Bluetooth, Display, Sound)' },
           ],
           [
             { en: 'caustic-settings', ru: 'caustic-settings' },
@@ -595,8 +595,8 @@ CAUSTIC_WINDOWED=1 dbus-run-session cargo run -p caustic-comp -- --backend winit
       {
         type: 'paragraph',
         text: {
-          en: 'Components communicate over **Unix Domain Sockets**. Window corners are evaluated individually—free corners round, occluded corners stay square, and fully covered windows draw a straight border (planned for replacement by `rounded_surface.frag`).',
-          ru: 'Компоненты взаимодействуют через **Unix Domain Sockets**. Углы окон обрабатываются раздельно: свободный угол скругляется и перекрывается фоном, угол под другим окном остаётся прямым, а полностью перекрытое окно получает прямую рамку (в будущем планируется переход на шейдер `rounded_surface.frag`).',
+          en: 'Components communicate over **Unix Domain Sockets**. OpenGL `GL_DITHER` is disabled across all render passes, per-line title textures use nearest pixel-aligned sampling, and corner patches extend `1 px` inward under the border (planned for full replacement by `rounded_surface.frag`).',
+          ru: 'Компоненты взаимодействуют через **Unix Domain Sockets**. Во всех проходах OpenGL отключён `GL_DITHER`, строковые текстуры заголовков используют выборку без сглаживания, а заплатки скруглённых углов заходят на `1 px` внутрь под рамку (в будущем планируется переход на шейдер `rounded_surface.frag`).',
         },
       },
       {
@@ -695,10 +695,6 @@ CAUSTIC_WINDOWED=1 dbus-run-session cargo run -p caustic-comp -- --backend winit
             ru: '**Предупреждения `foot` и код выхода 1** — `primary selection` (средняя кнопка) и `XDG activation` уже реализованы. Предупреждения про серверные курсоры, `text-input` и `xdg-toplevel-icon` безвредны, а статус выхода `1` у `foot` — обычный сигнал Hangup при закрытии.',
           },
           {
-            en: '**Control Center Dismissal** — Control Center currently closes only by clicking the right panel status icons a second time (outside-click and `Esc` closing are planned).',
-            ru: '**Закрытие Control Center** — сейчас Control Center закрывается только повторным кликом по значкам справа на панели (клик вне окна и `Esc` запланированы).',
-          },
-          {
             en: '**Host Cursor in Nested Mode** — The compositor does not draw its own cursor yet; the host cursor remains visible.',
             ru: '**Курсор хоста** — композитор пока не рисует собственный курсор, отображается курсор хоста.',
           },
@@ -731,13 +727,13 @@ sudo usermod -aG seat "$USER"`,
       {
         type: 'heading',
         id: 'reporting-bugs',
-        text: { en: 'Reporting App Freezes & Input Issues', ru: 'Отчёты о зависаниях окон и вводе' },
+        text: { en: 'Reporting App Freezes & Visual Artifacts', ru: 'Отчёты о зависаниях окон и артефактах' },
       },
       {
         type: 'paragraph',
         text: {
-          en: 'Polite close (`Super+Q` or `✕`) automatically force-kills an unresponsive client after 3 seconds (or immediately on a second `✕` click). If an application still freezes or mouse clicks stop registering inside client windows, include a screenshot and compositor logs when opening an issue on GitHub (`MaksLLL-prog/Caustic-DE`).',
-          ru: 'Запрос закрытия (`Super+Q` или `✕`) принудительно завершает не отвечающий клиент через 3 секунды или при повторном клике по `✕`. Если окно всё же зависает или перестают работать клики внутри приложений, приложите скриншот и лог композитора в GitHub Issues (`MaksLLL-prog/Caustic-DE`).',
+          en: '`Super+Q` and `✕` send a polite close request without automatically killing the process; click `✕` a second time to forcefully terminate a hung app. If a window freezes or any corner/glyph artifacts remain, include a zoomed screenshot and compositor logs on GitHub Issues (`MaksLLL-prog/Caustic-DE`).',
+          ru: '`Super+Q` и `✕` отправляют вежливый запрос закрытия без автоматического убийства процесса — для принудительного завершения зависшего приложения нажмите `✕` повторно. Если окно зависло или остались артефакты углов/глифов, приложите увеличенный фрагмент скриншота и лог композитора в GitHub Issues (`MaksLLL-prog/Caustic-DE`).',
         },
       },
     ],

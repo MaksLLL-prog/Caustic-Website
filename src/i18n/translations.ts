@@ -146,7 +146,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       subtitle:
         'Development directions and current focus areas for Caustic DE. Statuses reflect actual project progress as an independent Early Alpha desktop environment.',
       stageNotice:
-        'Caustic DE (v0.2.7 Early Alpha) is an experimental project under active development. Planned items are not yet implemented.',
+        'Caustic DE (v0.3.0 Early Alpha) is an experimental project under active development. Planned items are not yet implemented.',
       issuesCta: 'GitHub Issues',
       filterAria: 'Filter roadmap by status',
       filters: {
@@ -166,7 +166,7 @@ export const translations: Record<Locale, TranslationSchema> = {
     documentation: {
       title: 'Documentation',
       subtitle:
-        'Reference documentation for Caustic DE (v0.2.7 Early Alpha): desktop experience, Arch Linux installation, build instructions, TOML configuration, and architecture.',
+        'Reference documentation for Caustic DE (v0.3.0 Early Alpha): desktop experience, Arch Linux installation, build instructions, TOML configuration, and architecture.',
       sidebarLabel: 'Sections',
       onThisPage: 'On this page',
       paginationAria: 'Documentation pagination',
@@ -257,7 +257,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       subtitle:
         'Ключевые направления и прогресс разработки Caustic DE. Статусы отражают реальное состояние проекта на стадии ранней альфа-версии.',
       stageNotice:
-        'Caustic DE (v0.2.7, ранняя альфа) — экспериментальный проект в активной разработке. Запланированные задачи не выдаются за реализованные.',
+        'Caustic DE (v0.3.0, ранняя альфа) — экспериментальный проект в активной разработке. Запланированные задачи не выдаются за реализованные.',
       issuesCta: 'GitHub Issues',
       filterAria: 'Фильтр задач по статусу',
       filters: {
@@ -277,7 +277,7 @@ export const translations: Record<Locale, TranslationSchema> = {
     documentation: {
       title: 'Документация',
       subtitle:
-        'Техническая документация Caustic DE (v0.2.7, ранняя альфа): возможности среды, установка на Arch Linux, сборка, настройка caustic.toml и архитектура.',
+        'Техническая документация Caustic DE (v0.3.0, ранняя альфа): возможности среды, установка на Arch Linux, сборка, настройка caustic.toml и архитектура.',
       sidebarLabel: 'Разделы',
       onThisPage: 'Содержание',
       paginationAria: 'Навигация по разделам документации',
